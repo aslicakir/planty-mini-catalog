@@ -13,12 +13,18 @@ class Product {
     required this.light,
     required this.water,
     required this.height,
-    required this.color,
-    required this.shape,
+    required this.image,
   });
 
-  final int id, price, color, shape;
-  final String name, latinName, category, description, light, water, height;
+  final int id, price;
+  final String name,
+      latinName,
+      category,
+      description,
+      light,
+      water,
+      height,
+      image;
 
   factory Product.fromJson(Map<String, dynamic> json) => Product(
     id: json['id'] as int,
@@ -30,8 +36,7 @@ class Product {
     light: json['light'] as String,
     water: json['water'] as String,
     height: json['height'] as String,
-    color: int.parse('FF${json['color']}', radix: 16),
-    shape: json['shape'] as int,
+    image: json['image'] as String,
   );
 
   static Future<List<Product>> load() async {

@@ -4,7 +4,7 @@ import '../main.dart';
 import '../models/cart.dart';
 import '../models/product.dart';
 import '../widgets/cart_button.dart';
-import '../widgets/plant_art.dart';
+import '../widgets/plant_photo.dart';
 
 class DetailScreen extends StatelessWidget {
   const DetailScreen({super.key, required this.product, required this.cart});
@@ -28,7 +28,7 @@ class DetailScreen extends StatelessWidget {
               height: 280,
               child: Hero(
                 tag: 'plant-${product.id}',
-                child: PlantArt(product: product),
+                child: PlantPhoto(product: product),
               ),
             ),
           ),
@@ -88,7 +88,7 @@ class DetailScreen extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           const Text(
-            'Bitkiler çizimlerle gösterilmiştir. Fiyatlar örnektir.',
+            'Fotoğraf: feey / Unsplash. Fiyatlar örnektir.',
             style: TextStyle(fontSize: 13, color: muted),
           ),
         ],

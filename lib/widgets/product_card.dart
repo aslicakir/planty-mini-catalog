@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../main.dart';
 import '../models/product.dart';
-import 'plant_art.dart';
+import 'plant_photo.dart';
 
 class ProductCard extends StatelessWidget {
   const ProductCard({super.key, required this.product, required this.onTap});
@@ -24,7 +24,7 @@ class ProductCard extends StatelessWidget {
               width: double.infinity,
               child: Hero(
                 tag: 'plant-${product.id}',
-                child: PlantArt(product: product),
+                child: PlantPhoto(product: product),
               ),
             ),
           ),

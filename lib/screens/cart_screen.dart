@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../main.dart';
 import '../models/cart.dart';
 import '../models/product.dart';
-import '../widgets/plant_art.dart';
+import '../widgets/plant_photo.dart';
 
 class CartScreen extends StatelessWidget {
   const CartScreen({super.key, required this.cart});
@@ -79,7 +79,7 @@ class CartScreen extends StatelessWidget {
                                   child: SizedBox(
                                     width: 84,
                                     height: 100,
-                                    child: PlantArt(product: entry.key),
+                                    child: PlantPhoto(product: entry.key),
                                   ),
                                 ),
                                 const SizedBox(width: 14),
@@ -130,12 +130,17 @@ class CartScreen extends StatelessWidget {
                                   onPressed: () => cart.add(entry.key),
                                   icon: const Icon(Icons.add_circle_outline),
                                 ),
-                                const Spacer(),
-                                Text(
-                                  money(entry.key.price * entry.value),
-                                  style: const TextStyle(
-                                    fontSize: 17,
-                                    fontWeight: FontWeight.w700,
+                                Expanded(
+                                  child: FittedBox(
+                                    fit: BoxFit.scaleDown,
+                                    alignment: Alignment.centerRight,
+                                    child: Text(
+                                      money(entry.key.price * entry.value),
+                                      style: const TextStyle(
+                                        fontSize: 17,
+                                        fontWeight: FontWeight.w700,
+                                      ),
+                                    ),
                                   ),
                                 ),
                               ],
@@ -156,11 +161,16 @@ class CartScreen extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         const Text('Toplam', style: TextStyle(fontSize: 18)),
-                        Text(
-                          money(cart.total),
-                          style: const TextStyle(
-                            fontSize: 26,
-                            fontWeight: FontWeight.w700,
+                        Flexible(
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Text(
+                              money(cart.total),
+                              style: const TextStyle(
+                                fontSize: 26,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
                           ),
                         ),
                       ],

@@ -116,7 +116,7 @@ class _CatalogScreenState extends State<CatalogScreen> {
                         padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
                         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                           crossAxisCount: constraints.maxWidth > 600 ? 4 : 2,
-                          mainAxisExtent: 280,
+                          mainAxisExtent: 330,
                           crossAxisSpacing: 12,
                           mainAxisSpacing: 12,
                         ),

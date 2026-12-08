@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:planty_catalog/models/cart.dart';
 import 'package:planty_catalog/models/product.dart';
@@ -10,14 +11,25 @@ void main() {
   setUpAll(() async => products = await Product.load());
 
   test('Katalog kaydı ve Türkçe arama doğru çalışır', () {
-    expect(products.length, 8);
-    expect(products.map((p) => p.id).toSet().length, 8);
+    expect(products.length, 12);
+    expect(products.every((p) => p.price >= 599 && p.price <= 1499), isTrue);
+    expect(products.map((p) => p.image).toSet().length, 12);
+    expect(products.map((p) => p.id).toSet().length, 12);
     expect(
       filterProducts(products, 'PAŞA KILICI', 'Tümü').single.name,
       'Paşa Kılıcı',
     );
-    expect(filterProducts(products, '', 'Sukulent').length, 3);
+    expect(filterProducts(products, '', 'Sukulent').length, 2);
     expect(filterProducts(products, 'Monstera', 'Sukulent'), isEmpty);
+  });
+
+  test('Her ürünün gerçek fotoğraf varlığı yüklenir', () async {
+    for (final product in products) {
+      final bytes = await rootBundle.load(product.image);
+      expect(bytes.lengthInBytes, greaterThan(10000));
+      expect(bytes.getUint8(0), 0xFF);
+      expect(bytes.getUint8(1), 0xD8);
+    }
   });
 
   test('Sepet miktarı, toplamı ve son ürünün çıkarılması tutarlıdır', () {
@@ -27,9 +39,9 @@ void main() {
     cart.add(products[0]);
     cart.add(products[1]);
     expect(cart.count, 3);
-    expect(cart.total, 1227);
+    expect(cart.total, 3097);
     cart.decrease(products[0]);
-    expect(cart.total, 778);
+    expect(cart.total, 1898);
     cart.remove(products[1]);
     cart.decrease(products[0]);
     cart.decrease(products[0]);
@@ -75,11 +87,11 @@ void main() {
       await tester.tap(find.byTooltip('Sepetim').last);
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
-      expect(find.text('449 TL'), findsWidgets);
+      expect(find.text('1199 TL'), findsWidgets);
       await tester.tap(find.byTooltip('Monstera adedini artır'));
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
-      expect(cart.total, 898);
+      expect(cart.total, 2398);
       await tester.tap(find.byTooltip('Monstera ürününü çıkar'));
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);

@@ -5,11 +5,11 @@ Flutter ve Dart ile hazırlanmış bitki kataloğu. Ürünler uygulamadaki JSON 
 ## Ekranlar
 
 - **Ana sayfa:** Katalog tanıtımı ve dört ürün kartı.
-- **Ürün listesi:** Sekiz bitki, adla arama ve kategori seçimi.
-- **Ürün detayı:** Bitki çizimi, ad, açıklama, örnek fiyat, ışık, sulama ve boy bilgisi.
+- **Ürün listesi:** On iki bitki, adla arama ve kategori seçimi.
+- **Ürün detayı:** Gerçek bitki fotoğrafı, ad, açıklama, örnek fiyat, ışık, sulama ve boy bilgisi.
 - **Sepet:** Ürün ekleme, adet artırma/azaltma, çıkarma ve toplam tutar.
 
-Ekranlar arasında `Navigator.push` ve `Navigator.pop` ile geçilir. Sepet `ChangeNotifier` ile yönetilir ve uygulama oturumu boyunca bellekte tutulur. Uygulama kapatıldığında sıfırlanır. Fiyatlar örnektir; ödeme ve sipariş işlemi yoktur. Bitki görselleri `CustomPainter` ile çizilmiştir.
+Ekranlar arasında `Navigator.push` ve `Navigator.pop` ile geçilir. Sepet `ChangeNotifier` ile yönetilir ve uygulama oturumu boyunca bellekte tutulur. Uygulama kapatıldığında sıfırlanır. Fiyatlar örnektir; ödeme ve sipariş işlemi yoktur. Gerçek fotoğraflar uygulamayla birlikte yüklenir. Fotoğrafçı ve kaynak bilgileri [fotoğraf kaynakları](docs/FOTOGRAF_KAYNAKLARI.md) dosyasındadır. Örnek fiyatlar 599–1499 TL aralığındadır.
 
 ## Çalıştırma
 
@@ -31,11 +31,11 @@ Windows üzerinde iOS derlenemez. iOS çalıştırmak için macOS ve Xcode gerek
 ## Dosya düzeni
 
 ```text
-assets/products.json       Ürün verileri
+assets/products.json       12 ürünün verileri
 lib/main.dart              Başlangıç ve tema
 lib/models/                Ürün ve sepet
 lib/screens/               Ana sayfa, katalog, detay, sepet
-lib/widgets/               Ürün kartı, bitki çizimi, sepet düğmesi
+lib/widgets/               Ürün kartı, bitki fotoğrafı, sepet düğmesi
 test/widget_test.dart      Veri, sepet ve ekran akışı testleri
 docs/screenshots/          Teslim ekran görüntüleri
 ```

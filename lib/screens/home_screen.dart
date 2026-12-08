@@ -4,7 +4,7 @@ import '../main.dart';
 import '../models/cart.dart';
 import '../models/product.dart';
 import '../widgets/cart_button.dart';
-import '../widgets/plant_art.dart';
+import '../widgets/plant_photo.dart';
 import '../widgets/product_card.dart';
 import 'catalog_screen.dart';
 import 'detail_screen.dart';
@@ -70,44 +70,44 @@ class HomeScreen extends StatelessWidget {
           Container(
             clipBehavior: Clip.antiAlias,
             decoration: BoxDecoration(
-              color: Color(products.first.color),
+              color: const Color(0xFFE6EBE3),
               borderRadius: BorderRadius.circular(22),
             ),
-            child: Column(
+            child: Row(
               children: [
-                SizedBox(
-                  height: 190,
-                  width: double.infinity,
-                  child: PlantArt(product: products.first),
-                ),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
-                  child: Row(
-                    children: [
-                      const Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              'Doğayı evine taşı',
-                              style: TextStyle(
-                                fontSize: 21,
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
-                            SizedBox(height: 4),
-                            Text(
-                              '8 bitki, sana ait bir köşe.',
-                              style: TextStyle(fontSize: 14, color: muted),
-                            ),
-                          ],
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.all(18),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        const Text(
+                          'Doğayı evine taşı',
+                          style: TextStyle(
+                            fontSize: 23,
+                            height: 1.15,
+                            fontWeight: FontWeight.w700,
+                          ),
                         ),
-                      ),
-                      FilledButton(
-                        onPressed: () => openCatalog(context),
-                        child: const Text('Keşfet'),
-                      ),
-                    ],
+                        const SizedBox(height: 12),
+                        Text(
+                          '${products.length} bitki, sana ait bir köşe.',
+                          style: const TextStyle(fontSize: 14, color: muted),
+                        ),
+                        const SizedBox(height: 18),
+                        FilledButton(
+                          onPressed: () => openCatalog(context),
+                          child: const Text('Keşfet'),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                Expanded(
+                  child: SizedBox(
+                    height: 240,
+                    child: PlantPhoto(product: products[2]),
                   ),
                 ),
               ],
@@ -136,7 +136,7 @@ class HomeScreen extends StatelessWidget {
               physics: const NeverScrollableScrollPhysics(),
               gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: constraints.maxWidth > 600 ? 4 : 2,
-                mainAxisExtent: 270,
+                mainAxisExtent: 330,
                 crossAxisSpacing: 12,
                 mainAxisSpacing: 12,
               ),
